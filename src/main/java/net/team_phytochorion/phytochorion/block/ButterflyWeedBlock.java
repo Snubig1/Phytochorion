@@ -21,7 +21,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraftforge.registries.RegistryObject;
 import net.team_phytochorion.phytochorion.block.entity.ButterflyWeedEntity;
+import net.team_phytochorion.phytochorion.butterfly.ButterflyDataDescription;
 import net.team_phytochorion.phytochorion.misc.PhytochorionRegistries;
 
 
@@ -33,7 +35,7 @@ public class ButterflyWeedBlock extends FlowerBlock implements BonemealableBlock
     public void animateTick(BlockState pState, Level pLevel, BlockPos pPos, RandomSource pRandom) {
         BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
         if (blockEntity instanceof ButterflyWeedEntity butterflyWeedBlockEntity) {
-            System.out.println(butterflyWeedBlockEntity.butterflyParticles);
+            //System.out.println(butterflyWeedBlockEntity.butterflyParticles);
         }
         int i = pPos.getX();
         int j = pPos.getY();
@@ -53,6 +55,9 @@ public class ButterflyWeedBlock extends FlowerBlock implements BonemealableBlock
     public BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pFacingPos) {
         if (pLevel instanceof ServerLevel) {
             pLevel.registryAccess().registryOrThrow(PhytochorionRegistries.BUTTERFLIES);
+            for (ButterflyDataDescription butterfly : pLevel.registryAccess().registryOrThrow(PhytochorionRegistries.BUTTERFLIES)){
+                System.out.println(butterfly.blocks);
+            }
         }
         return super.updateShape(pState, pFacing, pFacingState, pLevel, pCurrentPos, pFacingPos);
     }

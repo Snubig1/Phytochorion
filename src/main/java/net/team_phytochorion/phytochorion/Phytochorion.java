@@ -57,7 +57,6 @@ public class Phytochorion
         modEventBus.addListener(this::commonSetup);
         PhytochorionBlockEntities.register(modEventBus);
         PhytochorionBlocks.register(modEventBus);
-        //PhytochorionButterflies.register(modEventBus);
         PhytochorionCreativeModeTabs.register(modEventBus);
         PhytochorionEntities.register(modEventBus);
         PhytochorionFeatures.register(modEventBus);

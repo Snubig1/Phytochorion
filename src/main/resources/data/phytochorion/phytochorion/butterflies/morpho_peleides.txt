@@ -1,0 +1,14 @@
+{
+  "butterfly_particle": "phytochorion:morpho_peleides",
+  "blocks": [
+    {
+      "Name": "minecraft:cornflower"
+    },
+    {
+      "Name": "phytochorion:araucaria_slab",
+      "Properties": {
+        "type": "bottom"
+      }
+    }
+  ]
+}
