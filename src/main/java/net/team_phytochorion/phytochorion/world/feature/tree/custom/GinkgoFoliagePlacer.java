@@ -2,7 +2,6 @@ package net.team_phytochorion.phytochorion.world.feature.tree.custom;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -14,10 +13,8 @@ import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
-import net.team_phytochorion.phytochorion.block.PhytochorionBlocks;
 import net.team_phytochorion.phytochorion.world.feature.tree.PhytochorionFoliagePlacers;
 
-import static java.lang.Math.max;
 
 public class GinkgoFoliagePlacer  extends FoliagePlacer {
     public static final Codec<GinkgoFoliagePlacer> CODEC = RecordCodecBuilder.create((placer) ->
@@ -30,12 +27,20 @@ public class GinkgoFoliagePlacer  extends FoliagePlacer {
     @Override
     protected FoliagePlacerType<?> type() {return PhytochorionFoliagePlacers.GINKGO_FOLIAGE_PLACER.get();}
 
-    static final int[] diagonalLenMap = {1, 2, 3, 3, 2, 1};
-    static final Direction[] directionMap = {
+    private static final Direction[] directionMap = {
             Direction.NORTH,
             Direction.EAST,
             Direction.SOUTH,
             Direction.WEST
+    };
+
+    private static final int[][] leafTopHeightMap = {
+            {-1, 0, 1, 1, 0, -1},
+            { 0, 1, 2, 2, 1,  0},
+            { 1, 2, 3, 3, 2,  1},
+            { 1, 2, 3, 3, 2,  1},
+            { 0, 1, 2, 2, 1,  0},
+            {-1, 0, 1, 1, 0, -1},
     };
 
     @Override
@@ -60,24 +65,13 @@ public class GinkgoFoliagePlacer  extends FoliagePlacer {
             placeLeavesRow(pLevel, pBlockSetter, pRandom, pConfig, pAttachment.pos().offset(-1,-1, 2), Direction.EAST, 4, 0.25f, 0.4f);
             placeLeavesRow(pLevel, pBlockSetter, pRandom, pConfig, pAttachment.pos().offset(0,-1, -2), Direction.EAST, 2, 0.25f, 0.4f);
             placeLeavesRow(pLevel, pBlockSetter, pRandom, pConfig, pAttachment.pos().offset(0,-1, 3), Direction.EAST, 2, 0.25f, 0.4f);
-/*
-            int leafDiagonalAmount = pRandom.nextInt(2, 5);
-            int leeafDiagonalPos;
-            int leeeafDiagonalLen;
-            Direction leeeeafDiagonalDirection;
-            for (int i = 0; i <= leafDiagonalAmount; i++){
-                leeafDiagonalPos = pRandom.nextInt(0, 6);
-                leeeafDiagonalLen = pRandom.nextInt(0, diagonalLenMap[leeafDiagonalPos]+1);
-                leeeeafDiagonalDirection = Util.getRandom(directionMap, pRandom);
-                System.out.println(leeafDiagonalPos);
-                System.out.println(leeeafDiagonalLen);
-                System.out.println(leeeeafDiagonalDirection);
-                for (int i2 = pRandom.nextInt(max(diagonalLenMap[leeafDiagonalPos]-leeeafDiagonalLen, 1)); i2 <= leeeafDiagonalLen; i2++){
-                    tryPlaceLeaf(pLevel, pBlockSetter, pRandom, pConfig, pAttachment.pos().above(i2+5).relative(leeeeafDiagonalDirection, 3-i2).relative(leeeeafDiagonalDirection.getClockWise(), leeafDiagonalPos-3));
-                    System.out.println(i2);
-                }
-                System.out.println("________________________");
-            }*/
+
+            for (int i = pRandom.nextInt(4); i <= 6; i++) {
+                int extraTopLeavesX = pRandom.nextInt(6);
+                int extraTopLeavesZ = pRandom.nextInt(6);
+                int extraTopLeavesY = leafTopHeightMap[extraTopLeavesX][extraTopLeavesZ];
+                if (extraTopLeavesY >= 0) tryPlaceLeaf(pLevel, pBlockSetter, pRandom, pConfig, pAttachment.pos().offset(extraTopLeavesX-2, extraTopLeavesY-1, extraTopLeavesZ-2));
+            }
             return;
         }
 

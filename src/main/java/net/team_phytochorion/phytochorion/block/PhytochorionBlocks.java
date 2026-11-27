@@ -62,7 +62,8 @@ public class PhytochorionBlocks {
     public static final RegistryObject<Block> GINKGO_DOOR = registerBlock("ginkgo_door", () -> new DoorBlock(BlockBehaviour.Properties.of().mapColor(GINKGO_PLANKS.get().defaultMapColor()).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
     public static final RegistryObject<Block> GINKGO_FENCE = registerBlock("ginkgo_fence", () -> new FenceBlock(BlockBehaviour.Properties.copy(GINKGO_PLANKS.get())));
     public static final RegistryObject<Block> GINKGO_FENCE_GATE = registerBlock("ginkgo_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.copy(GINKGO_PLANKS.get()), PhytochorionWoodTypes.GINKGO));
-    public static final RegistryObject<Block> GINKGO_LEAVES = registerBlock("ginkgo_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(PhytochorionBlocks::ocelotOrParrot).isSuffocating(PhytochorionBlocks::never).isViewBlocking(PhytochorionBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(PhytochorionBlocks::never)));
+    public static final RegistryObject<Block> GINKGO_LEAF_LITTER = registerBlock("ginkgo_leaf_litter",() ->  new GinkgoLeafLitterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).noCollission().sound(SoundType.PINK_PETALS).pushReaction(PushReaction.DESTROY)));
+    public static final RegistryObject<Block> GINKGO_LEAVES = registerBlock("ginkgo_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(PhytochorionBlocks::ocelotOrParrot).isSuffocating(PhytochorionBlocks::never).isViewBlocking(PhytochorionBlocks::never).ignitedByLava().pushReaction(PushReaction.DESTROY).isRedstoneConductor(PhytochorionBlocks::never)));
     public static final RegistryObject<Block> STRIPPED_GINKGO_LOG = registerBlock("stripped_ginkgo_log", () -> log(null,MapColor.TERRACOTTA_YELLOW ,MapColor.TERRACOTTA_YELLOW));
     public static final RegistryObject<Block> GINKGO_LOG = registerBlock("ginkgo_log", () -> log(STRIPPED_GINKGO_LOG.get().defaultBlockState(),MapColor.TERRACOTTA_YELLOW ,MapColor.WOOD));
     public static final RegistryObject<Block> GINKGO_PRESSURE_PLATE = registerBlock("ginkgo_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.of().mapColor(GINKGO_PLANKS.get().defaultMapColor()).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY), BlockSetType.OAK));
@@ -82,9 +83,9 @@ public class PhytochorionBlocks {
 
 
 
-    public static final RegistryObject<Block> GHOST_PIPE = registerBlock("ghost_pipe", GhostPipe::new);
+    public static final RegistryObject<Block> GHOST_PIPE = registerBlock("ghost_pipe", GhostPipeBlock::new);
     public static final RegistryObject<Block> POTTED_GHOST_PIPE = BLOCKS.register("potted_ghost_pipe", () -> flowerPot(GHOST_PIPE.get()));
-    public static final RegistryObject<Block> RED_GHOST_PIPE = registerBlock("red_ghost_pipe", GhostPipe::new);
+    public static final RegistryObject<Block> RED_GHOST_PIPE = registerBlock("red_ghost_pipe", GhostPipeBlock::new);
     public static final RegistryObject<Block> POTTED_RED_GHOST_PIPE = BLOCKS.register("potted_red_ghost_pipe", () -> flowerPot(RED_GHOST_PIPE.get()));
 
     public static final RegistryObject<Block> BUTTERFLY_WEED = registerBlock("butterfly_weed", ButterflyWeedBlock::new);
@@ -126,7 +127,7 @@ public class PhytochorionBlocks {
     }
 
     private static RotatedPillarBlock log(BlockState pStrippedBlock ,MapColor pTopMapColor, MapColor pSideMapColor) {
-        return new PhytochorionLog(pStrippedBlock ,BlockBehaviour.Properties.of().mapColor((p_152624_) -> {
+        return new PhytochorionLogBlock(pStrippedBlock ,BlockBehaviour.Properties.of().mapColor((p_152624_) -> {
             return p_152624_.getValue(RotatedPillarBlock.AXIS) == Direction.Axis.Y ? pTopMapColor : pSideMapColor;
         }).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava());
     }

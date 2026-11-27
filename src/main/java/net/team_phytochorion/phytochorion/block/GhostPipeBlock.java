@@ -28,9 +28,9 @@ import net.minecraft.world.level.material.PushReaction;
 
 import javax.annotation.Nullable;
 
-public class GhostPipe extends FlowerBlock implements BonemealableBlock {
+public class GhostPipeBlock extends FlowerBlock implements BonemealableBlock {
     public static final BooleanProperty DAMAGED = BooleanProperty.create("damaged");
-    public GhostPipe() {
+    public GhostPipeBlock() {
         super(() -> MobEffects.WEAKNESS, 9, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
         this.registerDefaultState(this.defaultBlockState().setValue(DAMAGED, false));
     }
@@ -60,6 +60,7 @@ public class GhostPipe extends FlowerBlock implements BonemealableBlock {
         this.spawnDestroyParticles(pLevel, pPlayer, pPos, pState);
         if (!pState.getValue(DAMAGED)) {
             if (pPlayer.isLocalPlayer()) {
+                assert ((LocalPlayer) pPlayer).minecraft.gameMode != null;
                 ((LocalPlayer) pPlayer).minecraft.gameMode.destroyDelay = 5;
             }
         }

@@ -22,12 +22,11 @@ Ginkgo Forest:
     * increased pig spawns
     * golden rabbits
     * Ginkgo tree: big and small
-      Leaf tops have additional diagonal (up towards center) lines of length 1..3 overlayed on top
     * ruins
     * areas with lanterns in the trees
     * potential graveyard structure
     * decently lush/bright colors
-    * ginkgo ground litter
+    * fix ginkgo ground litter model
 
 Ghost Pipe:
     * generate in (pale garden) and structures in ginkgo (maybe potted in araucaria witch structure)

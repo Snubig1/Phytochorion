@@ -1,8 +1,0 @@
-{
-  "render_type": "minecraft:cutout",
-  "parent": "minecraft:block/mangrove_roots",
-  "textures": {
-    "side": "phytochorion:block/araucaria_branch_side",
-    "top": "phytochorion:block/araucaria_branch_top"
-  }
-}

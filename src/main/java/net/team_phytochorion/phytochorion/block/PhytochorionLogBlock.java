@@ -8,9 +8,9 @@ import net.minecraftforge.common.ToolAction;
 import net.minecraftforge.common.ToolActions;
 import net.minecraftforge.common.extensions.IForgeBlock;
 
-public class PhytochorionLog extends RotatedPillarBlock implements IForgeBlock {
+public class PhytochorionLogBlock extends RotatedPillarBlock implements IForgeBlock {
     private final BlockState strippedBlock;
-    public PhytochorionLog(BlockState pStrippedBlock, Properties pProperties) {
+    public PhytochorionLogBlock(BlockState pStrippedBlock, Properties pProperties) {
         super(pProperties);
         this.strippedBlock = pStrippedBlock;
     }
