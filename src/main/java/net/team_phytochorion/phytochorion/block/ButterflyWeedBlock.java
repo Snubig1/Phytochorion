@@ -21,10 +21,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraftforge.registries.RegistryObject;
 import net.team_phytochorion.phytochorion.block.entity.ButterflyWeedEntity;
 import net.team_phytochorion.phytochorion.butterfly.ButterflyDataDescription;
-import net.team_phytochorion.phytochorion.misc.PhytochorionRegistries;
+
+import java.util.Collections;
+import java.util.HashMap;
 
 
 public class ButterflyWeedBlock extends FlowerBlock implements BonemealableBlock, EntityBlock {
@@ -54,10 +55,8 @@ public class ButterflyWeedBlock extends FlowerBlock implements BonemealableBlock
 
     public BlockState updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pFacingPos) {
         if (pLevel instanceof ServerLevel) {
-            pLevel.registryAccess().registryOrThrow(PhytochorionRegistries.BUTTERFLIES);
-            for (ButterflyDataDescription butterfly : pLevel.registryAccess().registryOrThrow(PhytochorionRegistries.BUTTERFLIES)){
-                System.out.println(butterfly.blocks);
-            }
+            System.out.println(ButterflyDataDescription.descriptionMap.getOrDefault(pFacingState.getBlock(), new HashMap<>()).getOrDefault(null, Collections.EMPTY_LIST));
+            System.out.println(ButterflyDataDescription.descriptionMap.getOrDefault(pFacingState.getBlock(), new HashMap<>()).getOrDefault(pFacingState, Collections.EMPTY_LIST));
         }
         return super.updateShape(pState, pFacing, pFacingState, pLevel, pCurrentPos, pFacingPos);
     }

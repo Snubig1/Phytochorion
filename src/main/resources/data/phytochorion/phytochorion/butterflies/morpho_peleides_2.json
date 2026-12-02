@@ -1,0 +1,16 @@
+{
+  "butterfly_particle": "phytochorion:morpho_peleides_2",
+  "blocks": [
+    "minecraft:cornflower",
+    "phytochorion:ginkgo_slab"
+  ],
+  "block_states": [
+    {
+      "Name": "minecraft:oak_slab",
+      "Properties": {
+        "type": "bottom"
+      }
+    }
+  ]
+
+}

@@ -12,6 +12,7 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.BasicItemListing;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHealEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
 import net.minecraftforge.event.village.WandererTradesEvent;
@@ -23,13 +24,13 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.team_phytochorion.phytochorion.block.entity.PhytochorionBlockEntities;
+import net.team_phytochorion.phytochorion.butterfly.ButterflyDataDescription;
 import net.team_phytochorion.phytochorion.butterfly.ButterflyParticleMannager;
 import net.team_phytochorion.phytochorion.effect.PhytochorionMobEffects;
 import net.team_phytochorion.phytochorion.entity.PhytochorionEntities;
 import net.team_phytochorion.phytochorion.entity.client.PhytochorionBoatRenderer;
 import net.team_phytochorion.phytochorion.items.PhytochorionItems;
 import net.team_phytochorion.phytochorion.misc.*;
-import net.team_phytochorion.phytochorion.particle.ButterflyParticles;
 import net.team_phytochorion.phytochorion.particle.PhytochorionParticles;
 import net.team_phytochorion.phytochorion.world.feature.PhytochorionFeatures;
 import net.team_phytochorion.phytochorion.world.feature.tree.PhytochorionFoliagePlacers;
@@ -112,7 +113,7 @@ public class Phytochorion
         @SubscribeEvent
         public static void registerParticleProvider(RegisterParticleProvidersEvent event)
         {
-            event.registerSpriteSet(PhytochorionParticles.BUTERFLY_PARTICLES.get(), ButterflyParticles.Provider::new);
+            //event.registerSpriteSet(PhytochorionParticles.BUTERFLY_PARTICLES.get(), ButterflyParticle.Provider::new);
         }
 
         @SubscribeEvent
@@ -127,6 +128,11 @@ public class Phytochorion
         if (event.getEntity().hasEffect(PhytochorionMobEffects.SAPPED.get())) {
             event.setCanceled(true);
         }
+    }
+
+    @SubscribeEvent
+    public void ServerStartedEvent(ServerStartedEvent event) {
+        ButterflyDataDescription.MapDesriptions(event.getServer());
     }
 
     @SubscribeEvent

@@ -13,26 +13,28 @@ public class ButterflyParticleDescription {
     private final List<ResourceLocation> topTextures;
     private final List<ResourceLocation> sideTextures;
     private final List<ResourceLocation> bottomTextures;
+    private final int flapSpeed;
 
-    private ButterflyParticleDescription(List<ResourceLocation> pTop, List<ResourceLocation> pSide, List<ResourceLocation> pBottom)
+    private ButterflyParticleDescription(List<ResourceLocation> pTop, List<ResourceLocation> pSide, List<ResourceLocation> pBottom, int pFlapSpeed)
     {
         topTextures = pTop;
         sideTextures = pSide;
         bottomTextures = pBottom;
+        flapSpeed = pFlapSpeed;
     }
 
     public void write(){
         for (ResourceLocation r: topTextures){
             System.out.println(r);
         }
-
     }
 
     public static ButterflyParticleDescription fromJson(JsonObject pJson) {
         return new ButterflyParticleDescription(
-                readJsonList(GsonHelper.getAsJsonArray(pJson, "top_textures", (JsonArray)null)),
-                readJsonList(GsonHelper.getAsJsonArray(pJson, "side_textures", (JsonArray)null)),
-                readJsonList(GsonHelper.getAsJsonArray(pJson, "bottom_textures", (JsonArray)null))
+                readJsonList(GsonHelper.getAsJsonArray(pJson, "top_textures", null)),
+                readJsonList(GsonHelper.getAsJsonArray(pJson, "side_textures", null)),
+                readJsonList(GsonHelper.getAsJsonArray(pJson, "bottom_textures", null)),
+                GsonHelper.getAsInt(pJson, "flap_speed")
         );
     }
 

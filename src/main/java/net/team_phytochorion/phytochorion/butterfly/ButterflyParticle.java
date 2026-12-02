@@ -1,19 +1,17 @@
-package net.team_phytochorion.phytochorion.particle;
+package net.team_phytochorion.phytochorion.butterfly;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.*;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.SimpleParticleType;
 
 
-public class ButterflyParticles extends TextureSheetParticle {
-    private final SpriteSet sprites;
+public class ButterflyParticle extends TextureSheetParticle {
+    private final ButterflySpriteSets sprites;
 
-    protected ButterflyParticles(ClientLevel pLevel, double pX, double pY, double pZ,
-                                 double pXSpeed, double pYSpeed, double pZSpeed, SpriteSet pSprites) {
-        super(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed);
+    protected ButterflyParticle(ClientLevel pLevel, double pX, double pY, double pZ, ButterflySpriteSets pSprites) {
+        super(pLevel, pX, pY, pZ);
 
         this.xd = pX;
         this.yd = pY;
@@ -29,7 +27,7 @@ public class ButterflyParticles extends TextureSheetParticle {
         this.gCol = 1f;
         this.bCol = 1f;
 
-        this.setSpriteFromAge(sprites);
+
 
 
     }
@@ -51,10 +49,9 @@ public class ButterflyParticles extends TextureSheetParticle {
 
     public void render(VertexConsumer pBuffer, Camera pRenderInfo, float pPartialTicks)
     {
-        //System.out.println(pRenderInfo.getXRot());
-        if (pRenderInfo.getXRot() > 45) this.setSprite(sprites.get(1, 10));
-        else this.setSprite(sprites.get(5, 10));
+        this.setSprite(sprites.get(getPos(), pRenderInfo.getPosition(), age, 10));
         super.render(pBuffer, pRenderInfo, pPartialTicks);
+        getPos();
     }
 
     @Override
@@ -63,16 +60,16 @@ public class ButterflyParticles extends TextureSheetParticle {
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType>{
-        private final SpriteSet spriteSet;
+        private final ButterflySpriteSets spriteSet;
 
-        public Provider(SpriteSet spriteSet) {
+        public Provider(ButterflySpriteSets spriteSet) {
             this.spriteSet = spriteSet;
         }
 
 
         @Override
         public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
-            return new ButterflyParticles(pLevel, pX, pY, pZ, pXSpeed, pYSpeed, pZSpeed, this.spriteSet);
+            return new ButterflyParticle(pLevel, pX, pY, pZ, this.spriteSet);
         }
     }
 }
