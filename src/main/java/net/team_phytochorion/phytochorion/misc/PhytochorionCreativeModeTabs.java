@@ -47,6 +47,7 @@ public class PhytochorionCreativeModeTabs {
 
 
 
+
                         pOutput.accept(PhytochorionItems.ARAUCARIA_SIGN.get());
                         pOutput.accept(PhytochorionItems.ARAUCARIA_HANGING_SIGN.get());
                         pOutput.accept(PhytochorionItems.GINKGO_SIGN.get());
@@ -62,6 +63,7 @@ public class PhytochorionCreativeModeTabs {
                         pOutput.accept(PhytochorionBlocks.GINKGO_LEAVES.get());
                         pOutput.accept(PhytochorionBlocks.PINE_LEAVES.get());
                         pOutput.accept(PhytochorionBlocks.ARAUCARIA_NEEDLES.get());
+                        pOutput.accept(PhytochorionBlocks.GINKGO_LEAF_LITTER.get());
                         pOutput.accept(PhytochorionBlocks.ARAUCARIA_SAPLING.get());
                         pOutput.accept(PhytochorionBlocks.GINKGO_SAPLING.get());
                         pOutput.accept(PhytochorionBlocks.PINE_SAPLING.get());

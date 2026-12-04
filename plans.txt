@@ -26,7 +26,7 @@ Ginkgo Forest:
     * areas with lanterns in the trees
     * potential graveyard structure
     * decently lush/bright colors
-    * fix ginkgo ground litter model
+    * ginkgo ground litter texture and placement
 
 Ghost Pipe:
     * generate in (pale garden) and structures in ginkgo (maybe potted in araucaria witch structure)
