@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ButterflyParticleMannager extends SimpleJsonResourceReloadListener {
-    private Map<ResourceLocation,ButterflyParticleDescription> descriptionMap = new HashMap<>();
+    private Map<ResourceLocation, ButterflyParticleDescription> descriptionMap = new HashMap<>();
     private static final Gson GSON = (new GsonBuilder()).setPrettyPrinting().disableHtmlEscaping().create();
 
     public ButterflyParticleMannager() {
